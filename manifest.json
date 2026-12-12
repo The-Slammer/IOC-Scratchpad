@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "IOC Scratchpad",
+  "short_name": "IOC Scratchpad",
+  "version": "0.1.0",
+  "description": "Paste raw logs, extract and refang IOCs locally, and look up only public indicators with your own threat intel API keys.",
+  "minimum_chrome_version": "116",
+  "action": {
+    "default_title": "Open IOC Scratchpad"
+  },
+  "side_panel": {
+    "default_path": "sidepanel/index.html"
+  },
+  "options_ui": {
+    "page": "settings/index.html",
+    "open_in_tab": true
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": ["sidePanel", "storage", "alarms"],
+  "host_permissions": [
+    "https://www.virustotal.com/*",
+    "https://api.abuseipdb.com/*",
+    "https://mb-api.abuse.ch/*",
+    "https://urlscan.io/*",
+    "https://api.greynoise.io/*",
+    "https://api.shodan.io/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+  }
+}
